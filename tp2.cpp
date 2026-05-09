@@ -36,17 +36,19 @@ int main() {
     std::vector<int> indice_interruptor(N + 1, -1);
     for (int i = 0; i < T; ++i) {
         int s;
-        std::scanf("%d", &s);
-        indice_interruptor[s] = i;
+        if (std::scanf("%d", &s) == 1) {
+            indice_interruptor[s] = i;
+        }
     }
 
     // Grafo representado por lista de adjacência
     std::vector<std::vector<Aresta>> adj(N + 1);
     for (int i = 0; i < M; ++i) {
         int u, v, c;
-        std::scanf("%d %d %d", &u, &v, &c);
-        adj[u].push_back({v, c});
-        adj[v].push_back({u, c});
+        if (std::scanf("%d %d %d", &u, &v, &c) == 3) {
+            adj[u].push_back({v, c});
+            adj[v].push_back({u, c});
+        }
     }
 
     // Tabela de distâncias: distancias[sala][máscara_de_interruptores]
